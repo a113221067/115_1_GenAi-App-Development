@@ -1,0 +1,36 @@
+{
+  "task": "圖片問答",
+  "question": "這場活動的日期、地點及活動名額分別是多少？請附可見原文。",
+  "detail": "auto",
+  "model": "gpt-5.4-mini",
+  "mode": "真實API",
+  "filename": "校園 AI 工作坊資訊海報.png",
+  "image": {
+    "mime_type": "image/png",
+    "width": 1199,
+    "height": 1312,
+    "original_format": "PNG",
+    "original_bytes": 1641134,
+    "sent_bytes": 1478551,
+    "original_sha256": "a1f774f4641ea69361ef66b156cfa01bc9a2275d592c2cf2a324e26f7155d383",
+    "sent_sha256": "e53e812976f81af3baad22052ff35023ea882defba067fd21dbded5a5cbcbc5a"
+  },
+  "result": "以下為圖片中可直接確認的資訊：\n\n- **日期**：2026-12-05（六）  \n  - 可見原文：**「活動日期 2026-12-05（六）」**\n\n- **地點**：資訊大樓 301 教室  \n  - 可見原文：**「活動地點 資訊大樓 301 教室」**\n\n- **活動名額**：40 人  \n  - 可見原文：**「活動名額 40 人」**\n\n不確定處：無，圖片中以上三項皆可直接辨識。",
+  "usage": {
+    "input_tokens": 2028,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 133,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2161
+  },
+  "needs_human_review": true
+}

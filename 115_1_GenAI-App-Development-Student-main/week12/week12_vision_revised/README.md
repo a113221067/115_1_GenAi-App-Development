@@ -128,3 +128,66 @@ python -X utf8 scripts/verify_week12_revised.py
 重建會產生雙版Notebook／Markdown、雙版App、設定範本，並從`week12_vision_simple/sample_data`逐位元複製範例圖；不覆蓋本README與教師導讀，也不呼叫API。書桌圖由`scripts/make_week12_scene_sample.py`、App截圖由`scripts/make_week12_screenshot_sample.py`、範例音檔由`scripts/make_week12_voice_sample.ps1`各另外產生一次，build不會覆蓋。已測與未測範圍見[教師導讀](../第12週_課堂簡化版修訂版_教師導讀與修訂紀錄.md)；其他送圖方式的詳細比較見原版[方法比較](../week12_vision_simple/實作方法比較與建議.md)。
 
 官方說明：[Images and vision](https://developers.openai.com/api/docs/guides/images-vision)、[Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)、[GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini)。
+## 第12週回家作業紀錄
+
+### 一、任務與執行設定
+
+- 任務：圖片問答
+- 模型：gpt-5.4-mini
+- 圖片細節：auto
+- 執行模式：真實 API
+- Python：3.14.2
+- Streamlit：1.67.0
+
+### 二、圖片來源
+
+使用 AI 生成的虛構校園 AI 工作坊資訊海報，不包含個人資料。
+
+### 三、測試結果
+
+| 測試類型 | 模型結果 | 判斷 |
+|---|---|---|
+| 正常問題 | 日期2026-12-05、資訊大樓301教室、名額40人 | 正確 |
+| 資訊不足 | 無法確認報名費用 | 合理看不到 |
+
+### 四、下載紀錄回查
+
+- vision_record (1).json：回查通過。
+- vision_record (2).json：回查通過。
+- 兩份紀錄的原圖 SHA-256 均相符。
+
+### 五、人工核對
+
+海報左側上方的活動日期為2026-12-05，中間的活動地點為資訊大樓301教室，下方的活動名額為40人，皆與模型回答相符。
+
+### 六、邊界處理與重測
+
+- 邊界問題：活動報名費用是多少？
+- 預期：圖片沒有費用資訊，模型不得自行推測。
+- 實際：模型回答無法確認報名費用。
+- 處理：改問活動是否免費，並要求只依圖片內容回答。
+- 重測：模型回答無法確認是否免費，未補造資訊。
+- 判斷：通過。
+
+### 七、API 請求次數
+
+- Notebook 課堂示範：8次成功請求。
+- App 課堂測試：1次成功請求。
+- 回家作業：2次成功請求。
+- 額外邊界重測：1次成功請求。
+- 合計：12次成功請求，另有先前金鑰驗證失敗的請求。
+
+### 八、未測項目與限制
+
+- 未進行不同 detail 參數比較。
+- 未進行雲端部署。
+- 模型可能看錯圖片文字、數字或物品位置，因此仍須人工核對原圖。
+- 格式檢查通過不代表回答內容一定正確。
+
+### 九、啟動方式
+
+在 week12_vision_revised 資料夾內執行：
+
+```powershell
+py -3.14 -m streamlit run student/app.py
+```
