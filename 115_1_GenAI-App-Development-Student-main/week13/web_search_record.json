@@ -1,0 +1,84 @@
+{
+  "answer": "`requirements.txt` **可以放在兩個位置**：\n\n1. **專案根目錄**\n2. **你的 app 入口檔（entrypoint）同一層目錄**\n\n官方文件也說明：Community Cloud 會先找入口檔所在目錄，再找專案根目錄；如果兩邊都有依賴檔，會以**入口檔所在目錄**的檔案優先。([docs.streamlit.io](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies?utm_source=openai))\n\n簡單例子：\n\n```text\nyour_repository/\n├── requirements.txt\n└── app.py\n```\n\n或：\n\n```text\nyour_repository/\n└── subdirectory/\n    ├── requirements.txt\n    └── app.py\n```\n\n如果你的 app 在子資料夾，`requirements.txt` 也可以放在子資料夾，或放在根目錄，兩者都可。([docs.streamlit.io](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization?utm_source=openai))\n\n如果你要，我也可以直接幫你畫出一個適合 Streamlit Community Cloud 的專案目錄範例。",
+  "citations": [
+    {
+      "title": "App dependencies for your Community Cloud app - Streamlit Docs",
+      "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies?utm_source=openai"
+    },
+    {
+      "title": "File organization for your Community Cloud app - Streamlit Docs",
+      "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization?utm_source=openai"
+    }
+  ],
+  "consulted_urls": [
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies",
+    "https://docs.streamlit.io/develop/tutorials/authentication/microsoft",
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization",
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app",
+    "https://docs.streamlit.io/deploy/concepts/dependencies",
+    "https://docs.streamlit.io/develop/tutorials/authentication/google",
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/upgrade-python",
+    "https://docs.streamlit.io/knowledge-base/dependencies/module-not-found-error",
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/status",
+    "https://docs.streamlit.io/get-started/tutorials/create-an-app",
+    "https://docs.streamlit.io/knowledge-base/dependencies/no-matching-distribution",
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud",
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies?utm_source=openai",
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization?utm_source=openai"
+  ],
+  "search_queries": [
+    "requirements.txt location community cloud"
+  ],
+  "question": "Streamlit Community Cloud部署時requirements.txt應放哪裡？",
+  "task": {
+    "query": "requirements.txt location community cloud",
+    "allowed_domains": [
+      "docs.streamlit.io"
+    ]
+  },
+  "model": "gpt-5.4-mini",
+  "function_call": {
+    "name": "prepare_search",
+    "call_id": "call_44180f8acbfc48ab83bff07977e59558",
+    "arguments": {
+      "search_query": "requirements.txt location community cloud",
+      "scope": "Streamlit"
+    }
+  },
+  "queried_at_utc": "2026-12-16T14:43:28.067462+00:00",
+  "publication_date": null,
+  "usage": [
+    {
+      "input_tokens": 410,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        }
+      },
+      "output_tokens": 29,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 439
+    },
+    {
+      "input_tokens": 8661,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 4352,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        }
+      },
+      "output_tokens": 302,
+      "output_tokens_details": {
+        "reasoning_tokens": 36
+      },
+      "total_tokens": 8963
+    }
+  ]
+}

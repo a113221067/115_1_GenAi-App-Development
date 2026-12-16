@@ -90,3 +90,68 @@ python -m streamlit run week13/week13_web_tools_revised/student/app.py
 
 重建會產生雙版Notebook／Markdown、單檔App與設定範本，不覆蓋本README、模組規格、方法比較、B表、教師導讀及真實`.env`／Secrets。
 離線驗證只檢查程式與請求格式；真實搜尋、引用品質、帳號權限、費用、Cloud、Colab與真人瀏覽器仍需另外實測。結果見[教師導讀](../第13週_課堂簡化版修訂版_教師導讀與修訂紀錄.md)。
+## 第13週學生作業紀錄
+
+### 一、任務與執行設定
+
+- 專題名稱：官方文件查核助手
+- 查核方向：Streamlit 官方文件
+- 使用模型：gpt-5.4-mini
+- 執行環境：Colab、VS Code、Streamlit
+
+### 二、練習 A 與 App 測試
+
+- 完成 build_search_task 函式。
+- Notebook A 自我檢查通過。
+- App 使用相同的 A 函式。
+- 離線正常問題測試通過。
+- 不在範圍的問題正確停止，未呼叫 API。
+
+### 三、正常與不足問題測試
+
+| 測試類型 | 問題 | 實際結果 |
+|---|---|---|
+| 正常問題 | Streamlit Community Cloud 部署時 requirements.txt 應放哪裡？ | 可放在儲存庫根目錄或 App 入口檔同層，官方文件支持答案。 |
+| 不足問題 | Streamlit 3.0.0 的確定發布日期是什麼時候？ | Notebook 回答無法確定；App 未完成網路搜尋，程式停止且不保存結果。 |
+
+### 四、來源與日期核對
+
+- 正常問題已人工核對 App dependencies 與 File organization 官方文件，確認引用支持答案，網頁日期未標示。
+- 不足問題已人工核對 Release notes 官方文件，當時頁面顯示最新版本為 1.68.0，發布日期為 2026-12-01，未提供 3.0.0 的確定發布日期。
+- 查詢日期：2026-12-16（UTC+8）。
+- 查詢時間與網頁發布日期分開記錄。
+
+### 五、下載與回查
+
+- 正常問題：web_search_record.json 下載成功，第15-1節回查通過，共2筆引用。
+- 不足問題：App 未完成網路搜尋，未產生下載紀錄，因此無法進行第二筆 JSON 回查。
+
+### 六、錯誤修正與重測
+
+- 預期：A 函式應正確回傳搜尋關鍵字與官方網域。
+- 實際：第一次自我檢查出現 UnboundLocalError。
+- 原因：domains 變數的縮排位置錯誤，導致變數未完成指定。
+- 處理：修正 domains 字典與 return 的縮排。
+- 重測：重新執行 A 函式與自我檢查，結果通過。
+
+### 七、API 請求次數
+
+- Notebook 正常與不足問題：共4次 Responses API 請求。
+- App 正常問題：2次 Responses API 請求。
+- App 不足問題：2次 Responses API 請求，第二階段未通過搜尋結果檢查。
+- 合計：8次 Responses API 請求。
+- 離線測試與下載回查：0次 API。
+
+### 八、未測項目與限制
+
+- 未執行第16節選讀直接搜尋。
+- 未進行雲端部署。
+- 搜尋結果可能受到官方文件更新與資料完整性的影響。
+- 引用檢查通過不代表答案一定正確，仍需人工核對原文。
+- 搜尋失敗時不保存結果，也不自行補造答案。
+
+### 九、本機啟動方式
+
+在包含 student 資料夾的 App 專案目錄內執行：
+
+`py -3.14 -m streamlit run student/app.py`

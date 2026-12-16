@@ -81,11 +81,15 @@ def build_search_task(search_query, scope):
     if "://" in search_query or "www." in search_query or "\n" in search_query:
         raise ValueError("search_query不可含網址或換行")
 
-    # TODO A：
-    # 1. 建立dict，把Python與Streamlit對應到規格表中的官方網域list（不加https://）。
-    # 2. 回傳只有兩個欄位的dict：query是去掉空白後的search_query，allowed_domains是該範圍的網域list。
-    # 這裡不呼叫API，也不要回傳固定的搜尋答案。
-    raise NotImplementedError("請完成TODO A：搜尋規格模組")
+    domains = {
+        "Python": ["docs.python.org", "www.python.org"],
+        "Streamlit": ["docs.streamlit.io"]
+    }
+
+    return {
+        "query": search_query,
+        "allowed_domains": domains[scope]
+    }
 
 def read_function_call(response):
     """完整提供：只接受一個已完成、名稱是prepare_search的呼叫。
