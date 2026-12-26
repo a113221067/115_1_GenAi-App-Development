@@ -1,6 +1,6 @@
 # SPEC｜AI 詐騙風險偵測系統（Agent＋RAG）
 
-撰寫者：劉智嘉｜規格草案 v1.1｜2026-12-26
+｜規格草案 v1.1｜2026-12-26
 
 ## 1 一句話說明
 
@@ -73,9 +73,9 @@
 
 | 組員 | 負責 | 檔案或區塊 |
 |---|---|---|
-| 劉智嘉（暫按個人規劃） | 規格、案例、驗收題與測試 | SPEC.md、data/、questions.json、期末驗收表.md |
+| 劉智嘉 許天頤 | 規格、案例、驗收題與測試 | SPEC.md、data/、questions.json、期末驗收表.md |
 | 劉智嘉 | 檢索、工具、Agent、介面與部署 | app.py、requirements.txt |
-| 劉智嘉 | 操作、成本及 AI 協作說明 | README.md、AI使用紀錄.md |
+| 鄭宇丞 | 操作、成本及 AI 協作說明 | README.md、AI使用紀錄.md |
 
 ## 6 驗收情境
 
