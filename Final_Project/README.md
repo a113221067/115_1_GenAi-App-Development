@@ -1,6 +1,6 @@
 # 詐騙風險偵測系統
 
-劉智嘉 · 2026-12-26 · [雲端 App](https://ai-fraud-detection-113221067.streamlit.app/) · [GitHub 專案](https://github.com/a113221067/115_1_GenAi-App-Development/tree/main/Final_Project)
+ 2026-12-26 · [雲端 App](https://ai-fraud-detection-113221067.streamlit.app/) · [GitHub 專案](https://github.com/a113221067/115_1_GenAi-App-Development/tree/main/Final_Project)
 
 [專題規格](SPEC.md) · [驗收題](questions.json) · [期末驗收表](期末驗收表.md) · [AI 使用紀錄](AI使用紀錄.md)
 
